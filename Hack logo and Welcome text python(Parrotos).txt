@@ -1,0 +1,51 @@
+import requests
+import time
+from colorama import Fore, Style, init
+
+# Initialize colorama
+init(autoreset=True)
+
+# 🔥 FIREBASE RTDB URL
+FIREBASE_DB_URL = "https://remotecontrol-878fa-default-rtdb.firebaseio.com"
+
+def evil_banner():
+    print(Fore.RED + r"""
+██╗  ██╗ █████╗  ██████╗██╗  ██╗
+██║  ██║██╔══██╗██╔════╝██║ ██╔╝
+███████║███████║██║     █████╔╝ 
+██╔══██║██╔══██║██║     ██╔═██╗ 
+██║  ██║██║  ██║╚██████╗██║  ██╗
+╚═╝  ╚═╝╚═╝  ╚═╝ ╚═════╝╚═╝  ╚═╝
+    """)
+
+    print(Fore.RED + Style.BRIGHT +
+          "🔥 Hi Rakesh, welcome your hacking world 🔥\n")
+
+
+def send_command(command):
+    url = f"{FIREBASE_DB_URL}/command.json"
+    response = requests.put(url, json=command)
+
+    if response.status_code == 200:
+        print(Fore.GREEN + "✅ Command sent:", command)
+    else:
+        print(Fore.RED + "❌ Failed:", response.text)
+
+
+if __name__ == "__main__":
+    evil_banner()
+
+    while True:
+        print(Fore.RED + "Available commands:")
+        print(Fore.YELLOW + "➤ take screenshots")
+        print(Fore.YELLOW + "➤ delete")
+        print(Fore.YELLOW + "➤ exit")
+
+        cmd = input(Fore.CYAN + "\nEnter command: ").strip().lower()
+
+        if cmd == "exit":
+            print(Fore.RED + "👋 Exiting hacking world...")
+            time.sleep(1)
+            break
+
+        send_command(cmd)
